@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "json-pointer-redactor",
+  "title": "JSON Pointer Redactor",
+  "summary": "Produce a sanitized JSON document by replacing explicitly selected RFC 6901 pointer locations with a constant marker.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "A JSON document and unique explicit JSON Pointers, using RFC 6901 escaping and zero-based canonical array indices.",
+    "outputs": "A new document with selected values replaced by a fixed redaction marker; only a count of applied rules.",
+    "documentation": "README.md",
+    "limitations": "No automatic secret discovery or guarantee of anonymity. Unselected data and object key names remain. Rejects missing pointers, overlaps, duplicate JSON keys and nonfinite numbers; explicit pointer selection is the caller's responsibility. No source modification."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "json",
+    "redaction",
+    "privacy",
+    "data-sanitization",
+    "security",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Json",
+    "#Redaction",
+    "#Privacy",
+    "#DataSanitization",
+    "#Security",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Produce a sanitized JSON document by replacing explicitly selected RFC 6901 pointer locations with a constant marker. Inputs: A JSON document and unique explicit JSON Pointers, using RFC 6901 escaping and zero-based canonical array indices. Outputs: A new document with selected values replaced by a fixed redaction marker; only a count of applied rules. Limits: No automatic secret discovery or guarantee of anonymity. Unselected data and object key names remain. Rejects missing pointers, overlaps, duplicate JSON keys and nonfinite numbers; explicit pointer selection is the caller's responsibility. No source modification.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}

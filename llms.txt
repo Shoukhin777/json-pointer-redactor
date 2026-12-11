@@ -1,0 +1,21 @@
+# JSON Pointer Redactor
+
+> Produce a sanitized JSON document by replacing explicitly selected RFC 6901 pointer locations with a constant marker.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: A JSON document and unique explicit JSON Pointers, using RFC 6901 escaping and zero-based canonical array indices.
+- Output: A new document with selected values replaced by a fixed redaction marker; only a count of applied rules.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: No automatic secret discovery or guarantee of anonymity. Unselected data and object key names remain. Rejects missing pointers, overlaps, duplicate JSON keys and nonfinite numbers; explicit pointer selection is the caller's responsibility. No source modification.
